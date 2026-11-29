@@ -1,4 +1,4 @@
-name: BMKG Early Warning Pipeline
+name: BMKG Early Warning Docker Pipeline
 
 on:
   schedule:
@@ -15,23 +15,25 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
+      - name: Build Docker Image
+        run: docker build -t bmkg-alert-bot:latest .
 
-      - name: Install Dependencies
-        run: pip install requests
-
-      - name: Run BMKG Monitor Script
+      - name: Run BMKG Monitor Container
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python monitor.py
+        run: |
+          touch state.json
+          docker run --rm \
+            -e TELEGRAM_BOT_TOKEN="$TELEGRAM_BOT_TOKEN" \
+            -e TELEGRAM_CHAT_ID="$TELEGRAM_CHAT_ID" \
+            -e TARGET_PROVINCE="Jawa Barat" \
+            -v "$(pwd)/state.json:/app/state.json" \
+            bmkg-alert-bot:latest
 
       - name: Commit Updated State
         run: |
           git config --local user.email "github-actions[bot]@://github.com"
           git config --local user.name "github-actions[bot]"
-          git add last_quake.txt
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update last quake state" && git push)
+          git add state.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update disaster alert state.json" && git push)
