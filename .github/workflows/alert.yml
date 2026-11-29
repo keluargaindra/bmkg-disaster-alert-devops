@@ -23,7 +23,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          touch state.json
+          touch state.json && chmod 666 state.json
           docker run --rm \
             -e TELEGRAM_BOT_TOKEN="$TELEGRAM_BOT_TOKEN" \
             -e TELEGRAM_CHAT_ID="$TELEGRAM_CHAT_ID" \
