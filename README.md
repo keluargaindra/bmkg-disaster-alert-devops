@@ -1,5 +1,10 @@
 # 🚨 BMKG Disaster & Extreme Weather Early Warning System
 
+[![BMKG Early Warning Docker Pipeline](https://github.com)](https://github.com)
+[![DevOps Runbook Docs](https://shields.io)](https://github.io)
+![Docker](https://shields.io)
+
+
 > 📖 **[Buka Dokumentasi & DevOps Recovery Runbook (Bilingual ID / EN) ↗](https://github.io)**
 
 
