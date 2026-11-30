@@ -1,5 +1,8 @@
 # 🚨 BMKG Disaster & Extreme Weather Early Warning System
 
+> 📖 **[Buka Dokumentasi & DevOps Recovery Runbook (Bilingual ID / EN) ↗](https://github.io)**
+
+
 An automated, containerized DevOps & Cloud monitoring pipeline that tracks real-time earthquake data and extreme weather alerts from **BMKG (Indonesian Agency for Meteorology, Climatology, and Geophysics)** and delivers instant notifications via **Telegram**.
 
 ## 🏗️ Architecture & Tech Stack
